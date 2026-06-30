@@ -6,17 +6,31 @@ use Src\Route;
 Route::add('GET', '/hello', [Controller\Site::class, 'hello'])
     ->middleware('auth');
 
+<<<<<<< HEAD
 // Вход / Выход / Регистрация
 Route::add(['GET', 'POST'], '/login', [Controller\Site::class, 'login']);
 Route::add(['GET', 'POST'], '/signup', [Controller\Site::class, 'signup']);
 Route::add('GET', '/logout', [Controller\Site::class, 'logout']);
 
 // Аспиранты (требуется авторизация)
+=======
+// Вход
+Route::add(['GET', 'POST'], '/login', [Controller\Site::class, 'login']);
+
+// Регистрация
+Route::add(['GET', 'POST'], '/signup', [Controller\Site::class, 'signup']);
+
+// Выход
+Route::add('GET', '/logout', [Controller\Site::class, 'logout']);
+
+// Аспиранты
+>>>>>>> 2aa2f000763790b67532bb53af32dcd60c85714c
 Route::add('GET', '/students', [Controller\StudentController::class, 'index'])
     ->middleware('auth');
 Route::add('GET', '/students/create', [Controller\StudentController::class, 'create'])
     ->middleware('auth');
 Route::add('POST', '/students', [Controller\StudentController::class, 'store'])
+<<<<<<< HEAD
     ->middleware('auth');
 
 // ✅ Админ-панель (требуется роль admin)
@@ -71,4 +85,6 @@ Route::add('GET', '/theses/{id}/edit', [Controller\ThesisController::class, 'edi
 Route::add('POST', '/theses/{id}/update', [Controller\ThesisController::class, 'update'])
     ->middleware('auth');
 Route::add('POST', '/theses/{id}/delete', [Controller\ThesisController::class, 'delete'])
+=======
+>>>>>>> 2aa2f000763790b67532bb53af32dcd60c85714c
     ->middleware('auth');

@@ -9,7 +9,10 @@ use Model\ScientificSupervisor;
 use Model\User;
 use Src\Auth\Auth;
 use Src\Request;
+<<<<<<< HEAD
 use Src\Validator\Validator; // ✅ ДОБАВЬТЕ ЭТУ СТРОКУ
+=======
+>>>>>>> 2aa2f000763790b67532bb53af32dcd60c85714c
 use Src\View;
 
 class Site
@@ -62,6 +65,7 @@ class Site
             app()->route->redirect('/hello');
         }
 
+<<<<<<< HEAD
         $message = '';
 
         if ($request->method === 'POST') {
@@ -89,6 +93,21 @@ class Site
         }
 
         echo (new View('site.signup', ['message' => $message]))->withoutLayout()->render();
+=======
+        if ($request->method === 'POST') {
+            \Model\User::create([
+                'name' => $request->name,
+                'login' => $request->login,
+                'password' => $request->password
+            ]);
+
+            app()->route->redirect('/login');
+            exit;
+        }
+
+        // ✅ ИСПОЛЬЗУЕМ echo + exit вместо return
+        echo (new View('site.signup'))->withoutLayout()->render();
+>>>>>>> 2aa2f000763790b67532bb53af32dcd60c85714c
         exit;
     }
 

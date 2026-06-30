@@ -38,6 +38,7 @@
         <div class="container header-content">
             <h1 class="logo">Учет научной деятельности</h1>
             <div class="user-menu">
+<<<<<<< HEAD
                 <?php if (\Src\Auth\Auth::check()): ?>
                     <?php
                     $user = \Src\Auth\Auth::user();
@@ -49,6 +50,11 @@
                     <a href="/up_1-master/public/logout" class="btn-logout">Выход</a>
                 <?php else: ?>
                     <a href="/up_1-master/public/login" class="btn-logout">Вход</a>
+=======
+                <span>Сотрудник научного отдела</span>
+                <?php if (\Src\Auth\Auth::check()): ?>
+                    <a href="/up_1-master/public/logout" class="btn-logout">Выход</a>
+>>>>>>> 2aa2f000763790b67532bb53af32dcd60c85714c
                 <?php endif; ?>
             </div>
         </div>
@@ -59,6 +65,7 @@
             <ul class="nav-list">
                 <li><a href="/up_1-master/public/hello" class="nav-item <?= ($_SERVER['REQUEST_URI'] === '/up_1-master/public/hello') ? 'active' : '' ?>">Главная</a></li>
                 <li><a href="/up_1-master/public/students" class="nav-item <?= (strpos($_SERVER['REQUEST_URI'], '/students') !== false) ? 'active' : '' ?>">Аспиранты</a></li>
+<<<<<<< HEAD
                 <li><a href="/up_1-master/public/publications" class="nav-item <?= (strpos($_SERVER['REQUEST_URI'], '/publications') !== false) ? 'active' : '' ?>">Публикации</a></li>
                 <li><a href="/up_1-master/public/theses" class="nav-item <?= (strpos($_SERVER['REQUEST_URI'], '/theses') !== false) ? 'active' : '' ?>">Диссертации</a></li>
                 <li><a href="/up_1-master/public/reports" class="nav-item <?= (strpos($_SERVER['REQUEST_URI'], '/reports') !== false) ? 'active' : '' ?>">Отчёты</a></li>
@@ -66,6 +73,11 @@
                 <?php if (\Src\Auth\Auth::check() && \Src\Auth\Auth::user()->role === 'admin'): ?>
                     <li><a href="/up_1-master/public/admin/users" class="nav-item" style="color: #764ba2;">👑 Админ-панель</a></li>
                 <?php endif; ?>
+=======
+                <li><a href="#" class="nav-item">Публикации</a></li>
+                <li><a href="#" class="nav-item">Диссертации</a></li>
+                <li><a href="#" class="nav-item">Отчёты</a></li>
+>>>>>>> 2aa2f000763790b67532bb53af32dcd60c85714c
             </ul>
         </div>
     </nav>

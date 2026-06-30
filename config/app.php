@@ -17,7 +17,10 @@ return [
     // Middleware для конкретных маршрутов
     'routeMiddleware' => [
         'auth' => \Middlewares\AuthMiddleware::class,
+<<<<<<< HEAD
         'admin' => \Middlewares\AdminMiddleware::class, // ✅ Добавили этот класс
+=======
+>>>>>>> 2aa2f000763790b67532bb53af32dcd60c85714c
     ],
 
     // Валидаторы
@@ -32,5 +35,8 @@ return [
         'db' => \Providers\DBProvider::class,
         'auth' => \Providers\AuthProvider::class,
     ],
+<<<<<<< HEAD
 
+=======
+>>>>>>> 2aa2f000763790b67532bb53af32dcd60c85714c
 ];
