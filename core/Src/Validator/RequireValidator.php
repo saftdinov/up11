@@ -1,4 +1,3 @@
-<<<<<<< HEAD
 <?php
 
 namespace Validators;
@@ -7,26 +6,12 @@ use Src\Validator\AbstractValidator;
 
 class RequireValidator extends AbstractValidator
 {
-    protected string $message = 'Поле :field обязательно для заполнения';
-
-    public function rule(): bool
+    public function validate(): bool
     {
-        return !empty($this->value);
+        if (empty($this->value) && $this->value !== '0') {
+            $this->error = "Поле {$this->field} обязательно для заполнения";
+            return false;
+        }
+        return true;
     }
-=======
-<?php
-
-namespace Validators;
-
-use Src\Validator\AbstractValidator;
-
-class RequireValidator extends AbstractValidator
-{
-    protected string $message = 'Поле :field обязательно для заполнения';
-
-    public function rule(): bool
-    {
-        return !empty($this->value);
-    }
->>>>>>> 2aa2f000763790b67532bb53af32dcd60c85714c
 }

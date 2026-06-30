@@ -1,88 +1,23 @@
-<<<<<<< HEAD
 <?php
 
 namespace Src\Validator;
 
 abstract class AbstractValidator
 {
-    protected string $field = '';
     protected $value;
-    protected array $args = [];
-    protected array $messageKeys = [];
-    protected string $message = '';
+    protected $field;
+    protected $error;
 
-    public function __construct(string $fieldName, $value, $args = [], string $message = null)
+    public function __construct($value, $field)
     {
-        $this->field = $fieldName;
         $this->value = $value;
-        $this->args = $args;
-        $this->message = $message ?? $this->message;
-        $this->messageKeys = [
-            ":value" => $this->value,
-            ":field" => $this->field
-        ];
+        $this->field = $field;
     }
 
-    public function validate()
+    abstract public function validate(): bool;
+
+    public function getError(): string
     {
-        if (!$this->rule()) {
-            return $this->messageError();
-        }
-        return true;
+        return $this->error;
     }
-
-    private function messageError(): string
-    {
-        $message = $this->message;
-        foreach ($this->messageKeys as $key => $value) {
-            $message = str_replace($key, (string)$value, $message);
-        }
-        return $message;
-    }
-
-    abstract public function rule(): bool;
-=======
-<?php
-
-namespace Src\Validator;
-
-abstract class AbstractValidator
-{
-    protected string $field = '';
-    protected $value;
-    protected array $args = [];
-    protected array $messageKeys = [];
-    protected string $message = '';
-
-    public function __construct(string $fieldName, $value, $args = [], string $message = null)
-    {
-        $this->field = $fieldName;
-        $this->value = $value;
-        $this->args = $args;
-        $this->message = $message ?? $this->message;
-        $this->messageKeys = [
-            ":value" => $this->value,
-            ":field" => $this->field
-        ];
-    }
-
-    public function validate()
-    {
-        if (!$this->rule()) {
-            return $this->messageError();
-        }
-        return true;
-    }
-
-    private function messageError(): string
-    {
-        $message = $this->message;
-        foreach ($this->messageKeys as $key => $value) {
-            $message = str_replace($key, (string)$value, $message);
-        }
-        return $message;
-    }
-
-    abstract public function rule(): bool;
->>>>>>> 2aa2f000763790b67532bb53af32dcd60c85714c
 }

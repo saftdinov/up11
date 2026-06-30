@@ -24,7 +24,6 @@
             <span class="action-icon">+</span>
             <span>Добавить аспиранта</span>
         </a>
-<<<<<<< HEAD
         <a href="/up_1-master/public/publications/create" class="action-btn">
             <span class="action-icon">📄</span>
             <span>Добавить публикацию</span>
@@ -36,7 +35,6 @@
         <a href="/up_1-master/public/reports" class="action-btn">
             <span class="action-icon">📊</span>
             <span>Сформировать отчёт</span>
-=======
         <a href="#" class="action-btn">
             <span class="action-icon">📄</span>
             <span>Добавить публикацию</span>
@@ -44,7 +42,6 @@
         <a href="#" class="action-btn">
             <span class="action-icon">📊</span>
             <span>Сформировать отчет</span>
->>>>>>> 2aa2f000763790b67532bb53af32dcd60c85714c
         </a>
     </div>
 </section>

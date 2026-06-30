@@ -13,13 +13,8 @@ class Thesis extends Model
     protected $fillable = [
         'Topic',
         'Defense_date',
-<<<<<<< HEAD
         'Status',
         'Graduate student_ID'
-=======
-        'Graduate student_ID',
-        'Status'
->>>>>>> 2aa2f000763790b67532bb53af32dcd60c85714c
     ];
 
     public function student()
