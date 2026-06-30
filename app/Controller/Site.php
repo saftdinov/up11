@@ -2,54 +2,68 @@
 
 namespace Controller;
 
+use Model\GraduateStudent;
+use Model\Publication;
+use Model\Thesis;
+use Model\ScientificSupervisor;
 use Model\User;
 use Src\Auth\Auth;
 use Src\Request;
-use Src\Validator\Validator;
+use Src\Validator\Validator; // ✅ ДОБАВЬТЕ ЭТУ СТРОКУ
 use Src\View;
 
 class Site
 {
     public function hello(): string
     {
-        return (new View('site.hello'))->render();
+        $countStudents = GraduateStudent::count();
+        $countPublications = Publication::count();
+        $countDefenses = Thesis::where('Status', 'defended')->count();
+        $countSupervisors = ScientificSupervisor::count();
+
+        $data = [
+            'countStudents'    => $countStudents,
+            'countPublications'=> $countPublications,
+            'countDefenses'    => $countDefenses,
+            'countSupervisors' => $countSupervisors
+        ];
+
+        return (new View('site.hello', $data))->render();
     }
 
     public function login(Request $request): string
     {
-        if ($request->method === 'POST') {
-            $validator = new Validator($request->all(), [
-                'login' => ['required'],
-                'password' => ['required']
-            ], [
-                'required' => 'Поле :field обязательно для заполнения'
-            ]);
-
-            if ($validator->fails()) {
-                echo (new View('site.login', [
-                    'errors' => $validator->errors(),
-                    'old' => $request->all()
-                ]))->render();
-                exit;
-            }
-
-            if (Auth::attempt($request->login, $request->password)) {
-                app()->route->redirect('/hello');
-                exit;
-            }
-
-            echo (new View('site.login', [
-                'errors' => ['login' => ['Неверный логин или пароль']],
-                'old' => $request->all()
-            ]))->render();
-            exit;
+        if (\Src\Auth\Auth::check()) {
+            app()->route->redirect('/hello');
         }
 
-        return (new View('site.login'))->render();
+        $message = '';
+
+        if ($request->method === 'POST') {
+            $login = $request->login ?? '';
+            $password = $request->password ?? '';
+
+            if (\Src\Auth\Auth::attempt(['login' => $login, 'password' => $password])) {
+                app()->route->redirect('/hello');
+                exit;
+            } else {
+                $message = 'Неверный логин или пароль';
+            }
+        }
+
+        // ✅ ИСПОЛЬЗУЕМ echo + exit вместо return
+        echo (new View('site.login', ['message' => $message]))->withoutLayout()->render();
+        exit;
     }
 
     public function signup(Request $request): string
     {
+        if (\Src\Auth\Auth::check()) {
+            app()->route->redirect('/hello');
+        }
+
+        $message = '';
+
         if ($request->method === 'POST') {
             $validator = new Validator($request->all(), [
                 'name' => ['required'],
@@ -60,25 +74,22 @@ class Site
             ]);
 
             if ($validator->fails()) {
-                echo (new View('site.signup', [
-                    'errors' => $validator->errors(),
-                    'old' => $request->all()
-                ]))->render();
+                $message = json_encode($validator->errors(), JSON_UNESCAPED_UNICODE);
+            } else {
+                \Model\User::create([
+                    'name' => $request->name,
+                    'login' => $request->login,
+                    'password' => $request->password,
+                    'role' => 'staff'
+                ]);
+
+                app()->route->redirect('/login');
                 exit;
             }
-
-            User::create([
-                'name' => $request->name,
-                'login' => $request->login,
-                'password' => $request->password,
-                'role' => 'staff'
-            ]);
-
-            app()->route->redirect('/login');
-            exit;
         }
 
-        return (new View('site.signup'))->render();
+        echo (new View('site.signup', ['message' => $message]))->withoutLayout()->render();
+        exit;
     }
 
     public function logout(): void

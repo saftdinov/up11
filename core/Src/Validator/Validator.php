@@ -1,43 +1,55 @@
 <?php
 
+
 namespace Src\Validator;
 
 class Validator
 {
-    private $data;
-    private $rules;
-    private $messages;
-    private $errors = [];
+    private array $validators = [];
+    private array $errors = [];
+    private array $fields = [];
+    private array $rules = [];
+    private array $messages = [];
 
-    public function __construct(array $data, array $rules, array $messages = [])
+    public function __construct(array $fields, array $rules, array $messages = [])
     {
-        $this->data = $data;
+        $this->validators = app()->settings->app['validators'] ?? [];
+        $this->fields = $fields;
         $this->rules = $rules;
         $this->messages = $messages;
+        $this->validate();
     }
 
-    public function validate(): bool
+    private function validate(): void
     {
-        foreach ($this->rules as $field => $fieldRules) {
-            foreach ($fieldRules as $rule) {
-                $validatorClass = $this->getValidatorClass($rule);
+        foreach ($this->rules as $fieldName => $fieldValidators) {
+            $this->validateField($fieldName, $fieldValidators);
+        }
+    }
 
-                if ($validatorClass) {
-                    $validator = new $validatorClass($this->data[$field] ?? null, $field);
+    private function validateField(string $fieldName, array $fieldValidators): void
+    {
+        foreach ($fieldValidators as $validatorName) {
+            $tmp = explode(':', $validatorName);
+            [$validatorName, $args] = count($tmp) > 1 ? $tmp : [$validatorName, null];
+            $args = isset($args) ? explode(',', $args) : [];
 
-                    if (!$validator->validate()) {
-                        $this->errors[$field][] = $validator->getError();
-                    }
-                }
+            $validatorClass = $this->validators[$validatorName];
+            if (!class_exists($validatorClass)) {
+                continue;
+            }
+
+            $validator = new $validatorClass(
+                $fieldName,
+                $this->fields[$fieldName] ?? null,
+                $args,
+                $this->messages[$validatorName] ?? null
+            );
+
+            if (!$validator->rule()) {
+                $this->errors[$fieldName][] = $validator->validate();
             }
         }
-
-        return empty($this->errors);
-    }
-
-    public function fails(): bool
-    {
-        return !$this->validate();
     }
 
     public function errors(): array
@@ -45,9 +57,8 @@ class Validator
         return $this->errors;
     }
 
-    private function getValidatorClass($rule): ?string
+    public function fails(): bool
     {
-        $validators = config('app')['validators'] ?? [];
-        return $validators[$rule] ?? null;
+        return (bool)count($this->errors);
     }
 }
